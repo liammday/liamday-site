@@ -27,7 +27,8 @@ const projects = appProjects.map((p) => ({
 ---
 
 <BaseLayout footer={false}>
-  <main class="w-full bg-charcoal-900" data-tactical>
+  {/* A div, not <main>: BaseLayout already wraps the slot in <main id="main">. */}
+  <div class="w-full bg-charcoal-900" data-tactical>
     <DefenceConsole
       client:load
       badge={cv.hero_badge}
@@ -46,7 +47,7 @@ const projects = appProjects.map((p) => ({
         github: site.social.github,
       }}
     />
-  </main>
+  </div>
 </BaseLayout>
 
 <style is:global>
@@ -57,8 +58,9 @@ const projects = appProjects.map((p) => ({
 
      Values from the defence-tech design research (2026-07-16): charcoal canvas
      #16171D (Arondite), raised panels #1E2124 (Palantir), hairlines #26272F,
-     text ramp #E9EAF0 / #A3A4AF / #71727D. Never pure black, never pure white
-     body text. --accent is the sky-tone spectrum set inline by the island;
+     text ramp #E9EAF0 / #A3A4AF / #8A8B96 (tertiary lifted from the
+     research #71727D, 3.75:1, to pass WCAG AA 4.5:1 on canvas and panels).
+     Never pure black, never pure white body text. --accent is the sky-tone spectrum set inline by the island;
      the static value here is the pre-hydration fallback (= skyAccentAt(0)). */
   [data-tactical] {
     --accent: 96 150 255;
@@ -71,7 +73,7 @@ const projects = appProjects.map((p) => ({
     --aluminum-100: 233 234 240; /* #E9EAF0 primary text */
     --aluminum-200: 200 201 210;
     --aluminum-300: 163 164 175; /* #A3A4AF secondary */
-    --aluminum-400: 113 114 125; /* #71727D tertiary / kickers */
+    --aluminum-400: 138 139 150; /* #8A8B96 tertiary / kickers (AA on canvas + panels) */
     --aluminum-500: 38 39 47; /* #26272F hairlines */
 
     --ember-200: var(--accent);
