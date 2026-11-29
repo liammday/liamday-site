@@ -62,7 +62,17 @@ export default defineConfig({
       fallbacks: ['SF Mono', 'Menlo', 'Consolas', 'monospace'],
     },
   ],
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    // Keep non-pages out of the sitemap: the /defence/dossier/* routes are bare
+    // HTML partials the home console fetches on demand (no head, styles or
+    // canonical), duplicating the /projects/* case studies; the style guide is
+    // an internal reference. robots.txt and a noindex meta back this up.
+    sitemap({
+      filter: (page) => !page.includes('/defence/dossier/') && !page.endsWith('/style-guide/'),
+    }),
+  ],
   vite: {
     plugins: [yaml(), tailwindcss()],
   },
