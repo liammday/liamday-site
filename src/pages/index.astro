@@ -24,9 +24,29 @@ const projects = appProjects.map((p) => ({
   date_started: p.date_started,
   date_finished: p.date_finished,
 }));
+
+// schema.org Person, so search engines can tie the site to its owner and
+// show a richer result for a name search.
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  image: new URL('/assets/images/profile-photo.png', site.url).href,
+  jobTitle: 'Technical Product Builder',
+  email: `mailto:${site.social.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Winchester',
+    addressRegion: 'Hampshire',
+    addressCountry: 'GB',
+  },
+  sameAs: [site.social.linkedin, site.social.github].filter(Boolean),
+};
 ---
 
 <BaseLayout footer={false}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   {/* A div, not <main>: BaseLayout already wraps the slot in <main id="main">. */}
   <div class="w-full bg-charcoal-900" data-tactical>
     <DefenceConsole
