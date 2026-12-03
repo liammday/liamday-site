@@ -1,0 +1,6 @@
+User-agent: *
+# Bare HTML fragments fetched by the home page console; the full, styled
+# versions live under /projects/.
+Disallow: /defence/dossier/
+
+Sitemap: https://www.liamday.co.uk/sitemap-index.xml
