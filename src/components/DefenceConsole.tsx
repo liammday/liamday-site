@@ -763,13 +763,23 @@ function formatCoords(lat: number, lng: number): string {
   return `${Math.abs(lat).toFixed(4)}° ${ns} / ${Math.abs(lng).toFixed(4)}° ${ew}`;
 }
 
-/** Mono kicker — the single highest-impact motif from the research. */
-const Kicker = ({ num, children }: { num?: string; children: React.ReactNode }) => (
-  <p className="t-kicker">
+/** Mono kicker — the single highest-impact motif from the research.
+    `as="h2"` when the kicker is the section's only title, so the outline runs
+    h1 → h2 → h3 for screen readers; the look is identical either way. */
+const Kicker = ({
+  num,
+  as: Tag = 'p',
+  children,
+}: {
+  num?: string;
+  as?: 'p' | 'h2';
+  children: React.ReactNode;
+}) => (
+  <Tag className="t-kicker">
     {num && <span className="text-ember-400">/{num}</span>}
     {num && '  '}
     {children}
-  </p>
+  </Tag>
 );
 
 /** Desktop split: content owns the left half as a column riding the centre
@@ -1443,7 +1453,7 @@ export default function DefenceConsole(props: DefenceConsoleProps) {
         <section data-sec="experience" className="border-t border-aluminum-500">
           <Half>
             <div className="py-24">
-              <Kicker num="02">EXPERIENCE</Kicker>
+              <Kicker as="h2" num="02">EXPERIENCE</Kicker>
               <div className="mt-6">
                 {roles.map((role, i) => (
                   <article
@@ -1486,7 +1496,7 @@ export default function DefenceConsole(props: DefenceConsoleProps) {
         {/* /03 — CAPABILITIES: the datasheet (full width; instrument recessed) */}
         <section data-sec="capabilities" className="border-t border-aluminum-500">
           <div className="mx-auto w-full max-w-6xl px-6 py-24">
-            <Kicker num="03">CAPABILITIES</Kicker>
+            <Kicker as="h2" num="03">CAPABILITIES</Kicker>
             <div className="mt-12">
               {competencies.map((c, i) => (
                 <div
@@ -1515,7 +1525,7 @@ export default function DefenceConsole(props: DefenceConsoleProps) {
         <section data-sec="education" className="border-t border-aluminum-500">
           <Half>
             <div className="py-24">
-              <Kicker num="04">EDUCATION + CERTIFICATIONS</Kicker>
+              <Kicker as="h2" num="04">EDUCATION + CERTIFICATIONS</Kicker>
               <div className="mt-12">
                 {education.map((q, i) => (
                   <div key={q.qualification} data-reveal className="border-t border-aluminum-500 py-5">
@@ -1555,7 +1565,7 @@ export default function DefenceConsole(props: DefenceConsoleProps) {
           half — the title column doubles as the asset index, unchanged. */}
       <section data-sec="projects" className="border-t border-aluminum-500">
         <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <Kicker num="05">SHIPPED WORK</Kicker>
+          <Kicker as="h2" num="05">SHIPPED WORK</Kicker>
           <DefenceLedger
             projects={projects}
             onActiveProject={setActiveProject}
