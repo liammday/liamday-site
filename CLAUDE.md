@@ -15,6 +15,7 @@ The shared process standard (the `process` skill in agent-tooling) governs issue
 - **Never push to `main`.** A push to `main` deploys the live site (`.github/workflows/deploy.yml`). Work on a branch and open a pull request, ready for review; Liam merges.
 - **Public repo.** Nothing private goes in code, content, issues or PRs: no personal contact details beyond what the site already shows, no secrets, no client-confidential detail.
 - **Peaking legal pages.** `src/pages/peaking/privacy.md` and `support.md` are linked from the App Store listing. Change them only when asked, and keep them true to what the Peaking app does.
+- **Rallying legal pages.** `src/pages/rallying/privacy.md` and `support.md` are linked from Rallying's App Store listing and its Settings, About screen. The source of truth is `AppStore/Site/` in the Rallying repo: change them there first, then here, and only when asked.
 - **Design tokens.** Use only the colour families and idioms in `.design-sync/conventions.md`. Both themes must work (`[data-theme]`), and motion honours `prefers-reduced-motion`.
 - **Components.** A changed or new component in `src/components/ui/` gets its Storybook story updated in the same PR. Before a design-sync, read `.design-sync/NOTES.md`.
 - **Islands.** Content pages stay static HTML; interactive React ships only through `client:*` islands.
